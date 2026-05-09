@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+data/chunks/*.json
+data/indexes/*.json
+data/logs/*.log
+
+.env

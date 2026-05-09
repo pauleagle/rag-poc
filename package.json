@@ -1,0 +1,29 @@
+{
+  "name": "rag-poc",
+  "version": "0.1.0",
+  "description": "Local RAG proof-of-concept for Personal AI Runtime.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "ingest": "ts-node scripts/ingest.ts",
+    "query": "ts-node scripts/query.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "rag",
+    "local-llm",
+    "ollama",
+    "personal-ai-runtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0"
+  }
+}

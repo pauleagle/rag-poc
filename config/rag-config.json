@@ -1,0 +1,15 @@
+{
+  "chunk": {
+    "maxChars": 1200,
+    "overlapChars": 200
+  },
+  "retrieval": {
+    "topK": 2,
+    "mode": "keyword"
+  },
+  "llm": {
+    "provider": "ollama",
+    "baseUrl": "http://localhost:11434",
+    "model": "gemma3:4b"
+  }
+}

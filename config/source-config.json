@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "ai-coding-dictionary",
+      "type": "local_folder",
+      "path": "../external-source/ai-coding-dictionary",
+      "enabled": true,
+      "tags": ["ai", "coding", "dictionary"]
+    },
+    {
+      "id": "ai-engineering-hub",
+      "type": "local_folder",
+      "path": "../external-source/ai-engineering-hub",
+      "enabled": true,
+      "tags": ["ai", "engineering", "llm", "rag"]
+    }
+  ],
+  "includeExtensions": [".md", ".mdx", ".txt", ".json"],
+  "excludeDirs": [".git", "node_modules", "dist", "build", ".next"]
+}
