@@ -33,11 +33,12 @@ async function main(): Promise<void> {
 
     console.time("[retrieval] retrieveTopK");
 
-    const retrieved = retrieveTopK(
+    const retrieved = await retrieveTopK(
       query,
       chunks,
       ragConfig.retrieval.topK,
-      ragConfig.retrieval.mode
+      ragConfig.retrieval.mode,
+      ragConfig
     );
 
     console.timeEnd("[retrieval] retrieveTopK");

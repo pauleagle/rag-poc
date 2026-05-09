@@ -21,6 +21,11 @@ export interface RagConfig {
     topK: number;
     mode: "keyword" | "embedding";
   };
+  embedding: {
+    provider: "ollama";
+    baseUrl: string;
+    model: string;
+  };
   llm: {
     provider: "ollama";
     baseUrl: string;
@@ -49,4 +54,12 @@ export interface RagChunk {
 
 export interface RetrievedChunk extends RagChunk {
   score: number;
+}
+
+export interface ChunkEmbedding {
+  chunkId: string;
+  sourceId: string;
+  filePath: string;
+  relativePath: string;
+  embedding: number[];
 }

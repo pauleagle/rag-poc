@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "ts-node src/index.ts",
     "ingest": "ts-node scripts/ingest.ts",
+    "build:embeddings": "ts-node scripts/build-embeddings.ts",
     "query": "ts-node scripts/query.ts",
     "build": "tsc",
     "start": "node dist/index.js"

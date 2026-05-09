@@ -1,5 +1,5 @@
 import { RetrievedChunk, RagConfig } from "../types/ragTypes";
-import { buildPrompt } from "./buildPrompt";
+import { buildPrompt } from "../rag/buildPrompt";
 import { generateWithOllama } from "../llm/ollamaClient";
 
 export async function answerWithContext(

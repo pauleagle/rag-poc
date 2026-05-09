@@ -1,15 +1,21 @@
-import { RagChunk, RetrievedChunk } from "../types/ragTypes";
+import { RagChunk, RagConfig, RetrievedChunk } from "../types/ragTypes";
 import { keywordSearch } from "./keywordSearch";
+import { embeddingSearch } from "./embeddingSearch";
 
-export function retrieveTopK(
+export async function retrieveTopK(
   query: string,
   chunks: RagChunk[],
   topK: number,
-  mode: "keyword" | "embedding"
-): RetrievedChunk[] {
+  mode: "keyword" | "embedding",
+  ragConfig: RagConfig
+): Promise<RetrievedChunk[]> {
   if (mode === "keyword") {
     return keywordSearch(query, chunks, topK);
   }
 
-  throw new Error("Embedding retrieval is not implemented in v0.1.");
+  if (mode === "embedding") {
+    return embeddingSearch(query, chunks, topK, ragConfig);
+  }
+
+  throw new Error(`Unsupported retrieval mode: ${mode}`);
 }
