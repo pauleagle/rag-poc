@@ -24,7 +24,7 @@ async function main(): Promise<void> {
     );
 
     const chunks = readJson<RagChunk[]>(
-      path.resolve(process.cwd(), "data/chunks/chunks.json")
+      path.resolve(process.cwd(), ragConfig.paths.chunksFile)
     );
 
     console.log("\n[config]");

@@ -32,7 +32,7 @@ function main(): void {
 
   console.log(`[ingest] built chunks: ${chunks.length}`);
 
-  const outputPath = path.resolve(process.cwd(), "data/chunks/chunks.json");
+  const outputPath = path.resolve(process.cwd(), ragConfig.paths.chunksFile);
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, JSON.stringify(chunks, null, 2), "utf-8");
 

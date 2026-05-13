@@ -28,10 +28,7 @@ This project verifies the minimal RAG flow:
 ## Directory
 
 ```text
-knowledge/
-  external-source/
-    ai-coding-dictionary/
-    ai-engineering-hub/
+poc-modules/
   rag-poc/
     config/
     data/
@@ -39,15 +36,32 @@ knowledge/
       embeddings/
     scripts/
     src/
+
+knowledge/
+  external-source/
+    ai-coding-dictionary/
+    ai-engineering-hub/
+      RAG-SOURCE.md
+      source-manifest.md
+      raw/
+        clone/
+          ai-engineering-hub/
 ```
 
 ## Configuration
 
 - Source folders: `config/source-config.json`
 - RAG settings: `config/rag-config.json`
+- Chunks output file: `paths.chunksFile` in `config/rag-config.json`
+- Embeddings output file: `paths.embeddingsFile` in `config/rag-config.json`
 - Default retrieval mode: `embedding`
 - Default embedding model: `nomic-embed-text`
 - Default LLM model: `gemma3:4b`
+
+Current source roots:
+
+- `../../knowledge/external-source/ai-coding-dictionary`
+- `../../knowledge/external-source/ai-engineering-hub/raw/clone/ai-engineering-hub`
 
 ## Usage
 
@@ -72,11 +86,11 @@ For keyword-only retrieval, change `retrieval.mode` in `config/rag-config.json`:
 
 ## Outputs
 
-- Chunks: `data/chunks/chunks.json`
-- Embeddings: `data/embeddings/embeddings.json`
+- Chunks: configured by `paths.chunksFile`
+- Embeddings: configured by `paths.embeddingsFile`
 
 ## Notes
 
 - Ollama must be running locally before embedding or query commands.
-- Embedding retrieval requires `data/embeddings/embeddings.json`.
+- Embedding retrieval requires the file configured by `paths.embeddingsFile`.
 - If chunks are regenerated, rebuild embeddings before querying in embedding mode.

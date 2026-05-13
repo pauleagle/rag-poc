@@ -24,7 +24,7 @@ async function main(): Promise<void> {
   );
 
   const chunks = readJson<RagChunk[]>(
-    path.resolve(process.cwd(), "data/chunks/chunks.json")
+    path.resolve(process.cwd(), ragConfig.paths.chunksFile)
   );
 
   console.log("[embedding]");
@@ -53,10 +53,7 @@ async function main(): Promise<void> {
     });
   }
 
-  const outputPath = path.resolve(
-    process.cwd(),
-    "data/embeddings/embeddings.json"
-  );
+  const outputPath = path.resolve(process.cwd(), ragConfig.paths.embeddingsFile);
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, JSON.stringify(results, null, 2), "utf-8");

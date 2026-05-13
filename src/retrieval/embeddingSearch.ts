@@ -99,7 +99,7 @@ export async function embeddingSearch(
 ): Promise<RetrievedChunk[]> {
   const embeddingsPath = path.resolve(
     process.cwd(),
-    "data/embeddings/embeddings.json"
+    ragConfig.paths.embeddingsFile
   );
 
   if (!fs.existsSync(embeddingsPath)) {

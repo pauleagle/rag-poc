@@ -13,6 +13,10 @@ export interface SourceConfigFile {
 }
 
 export interface RagConfig {
+  paths: {
+    chunksFile: string;
+    embeddingsFile: string;
+  };
   chunk: {
     maxChars: number;
     overlapChars: number;

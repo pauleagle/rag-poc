@@ -1,4 +1,8 @@
 {
+  "paths": {
+    "chunksFile": "data/chunks/chunks.json",
+    "embeddingsFile": "data/embeddings/embeddings.json"
+  },
   "chunk": {
     "maxChars": 1200,
     "overlapChars": 200

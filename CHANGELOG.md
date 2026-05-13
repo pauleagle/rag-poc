@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.2.2] - 2026-05-13
+
+### Changed
+
+- Updated source folder paths to match the current `personal-ai-runtime` layout:
+  - `../../knowledge/external-source/ai-coding-dictionary`
+  - `../../knowledge/external-source/ai-engineering-hub/raw/clone/ai-engineering-hub`
+- Added configurable RAG data file paths under `paths` in `config/rag-config.json`:
+  - `paths.chunksFile`
+  - `paths.embeddingsFile`
+- Updated ingest, embedding build, query, and embedding retrieval scripts to read chunk and embedding file locations from `rag-config.json` instead of hard-coded `data/...` paths.
+- Excluded Python virtual environment folders from source ingestion:
+  - `.venv`
+  - `venv`
+
+### Docs
+
+- Updated `README.md` to document the current `poc-modules` and `knowledge` directory layout.
+- Documented the configured chunk and embedding output paths.
+- Updated usage notes to reference `paths.embeddingsFile` instead of a fixed embeddings file path.
+
 ## [0.2.1] - 2026-05-09
 
 ### Improved
